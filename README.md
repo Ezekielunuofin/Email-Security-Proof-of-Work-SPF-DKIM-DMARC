@@ -73,7 +73,7 @@ MX records point incoming mail to my provider, Zoho Mail. The numbers are priori
 
 ```
 
-Verify live: [MX lookup — ezekielunuofin.online](https://www.google.com/search?q=https://dns.google/query%3Fname%3Dezekielunuofin.online%26rr_type%3DMX)
+Verify live: https://dns.google/query?name=ezekielunuofin.online&rr_type=MX → https://toolbox.googleapps.com/apps/dig/#MX/ezekielunuofin.online
 
 ## 2. SPF — who may send as my domain
 
@@ -88,7 +88,7 @@ Piece by piece: `v=spf1` is the version. `include:zohomail.com` authorises Zoho'
 
 Two mistakes I check for on every domain: **more than one SPF record** (which invalidates both), and **more than 10 DNS lookups** in the record (which makes SPF fail with a permanent error). This domain has exactly one record with one lookup.
 
-Verify live: [TXT lookup — ezekielunuofin.online](https://www.google.com/search?q=https://dns.google/query%3Fname%3Dezekielunuofin.online%26rr_type%3DTXT)
+Verify live: https://dns.google/query?name=ezekielunuofin.online&rr_type=TXT → https://toolbox.googleapps.com/apps/dig/#TXT/ezekielunuofin.online
 
 ## 3. DKIM — cryptographic signature
 
@@ -103,7 +103,7 @@ v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQD1syeK3qwiA/hDOPCsmGupny
 
 The full key is in the live record. DKIM keys are generated per domain by the provider — never typed by hand, never reused between domains.
 
-Verify live: [DKIM lookup — zmail._domainkey.ezekielunuofin.online](https://www.google.com/search?q=https://dns.google/query%3Fname%3Dzmail._domainkey.ezekielunuofin.online%26rr_type%3DTXT)
+Verify live: https://dns.google/query?name=zmail._domainkey.ezekielunuofin.online&rr_type=TXT → https://toolbox.googleapps.com/apps/dig/#TXT/zmail._domainkey.ezekielunuofin.online
 
 ## 4. DMARC — policy and reports
 
@@ -126,7 +126,7 @@ Piece by piece: `v=DMARC1` is the version. `p=none` is the policy — monitor on
 
 Jumping straight to `p=reject` is how companies accidentally block their own invoices and password resets. The staging — and reading the reports between each step — is the professional part of the work.
 
-Verify live: [DMARC lookup — _dmarc.ezekielunuofin.online](https://www.google.com/search?q=https://dns.google/query%3Fname%3D_dmarc.ezekielunuofin.online%26rr_type%3DTXT)
+Verify live: https://dns.google/query?name=_dmarc.ezekielunuofin.online&rr_type=TXT → https://toolbox.googleapps.com/apps/dig/#TXT/_dmarc.ezekielunuofin.online
 
 ## 5. Test evidence
 
